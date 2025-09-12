@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +32,7 @@ public class DriverController {
 	 * @apiNote : Add Driver
 	 */
 	
+	@PreAuthorize("hasAuthority('Administrator')")
 	@PostMapping("/create")
 	public ResponseEntity<Driverdto> createdriver(@RequestBody Driverdto driverdto){
 		Driverdto createdriver = driverservice.createdriver(driverdto);
@@ -42,7 +44,7 @@ public class DriverController {
 	 * @author jyotisda
 	 * @apiNote : Delete Driver
 	 */
-	
+	@PreAuthorize("hasAuthority('Administrator')")
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> deleteDriver(@PathVariable("id") Long id){
 	    String deleteDriver = driverservice.deleteDriver(id);
@@ -53,6 +55,7 @@ public class DriverController {
 	 * @author jyotisda
 	 * @apiNote :View Driver by bookingID
 	 */
+	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
 	@GetMapping("/getdriver/{bookingID}") //here bookigid is userid
 	public ResponseEntity<Driverdto> getDriver(@PathVariable(name = "bookingID") Long bookingID){
 	   Driverdto driver = driverservice.getDriver(bookingID);
@@ -63,12 +66,14 @@ public class DriverController {
 	 * @author jyotisda
 	 * @apiNote :View All Driver
 	 */
+	@PreAuthorize("hasAuthority('Administrator')")
 	@GetMapping("/getAll")
 	public ResponseEntity<List<Driverdto>> getAllDriver(){
 		List<Driverdto> allDriver = driverservice.getAllDriver();
 		return new ResponseEntity<List<Driverdto>>(allDriver,HttpStatus.OK);
 	}
 	
+	@PreAuthorize("hasAuthority('Administrator')")
 	@PutMapping("/update")
 	public ResponseEntity<Driverdto> updateDriver(@PathVariable(name = "driverid") Long driverid,@RequestBody Driverdto driverdto){
 		 Driverdto updateDriver = driverservice.updateDriver(driverid,driverdto);
